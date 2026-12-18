@@ -13,7 +13,7 @@ The earlier run (version 3, November 2026) grouped Kaggle clips by the file-name
 
 | Dataset | Role | Contents |
 |---|---|---|
-| Warsaw/Poznań (Kaggle `robertnowak/bowel-sounds`, Ficek et al. 2021) | Internal | 1606 two-second clips from 19 recordings (file-name letters). 6413 annotated events. 44.1 kHz contact microphone. |
+| Warsaw/Poznań (Kaggle `robertnowak/bowel-sounds`, Ficek et al. 2021) | Internal | 1606 two-second clips from 19 file-name letters (subjects; `q` duplicates `b`, see below). 6413 annotated events. 44.1 kHz contact microphone. |
 | Oldenburg (figshare 10.6084/m9.figshare.28595741, CC BY 4.0) | External | 7 recordings from 4 subjects, 91 min, 2915 events typed SB/MB/CRS/HS. Different device (a wearable). Never used for training or threshold choice in the external test. |
 
 **Models**
@@ -134,7 +134,7 @@ See `recall_by_duration.csv` and Fig. 4.
 - **Overlap-based precision.** It rewards fragmented detections inside long annotations. Segment F1, false alarms per minute and AUROC are reported for that reason.
 - **LOSO thinness.** Two seeds. No CIs, because there are too few subjects for a meaningful bootstrap.
 - **Untuned models.** Fixed epochs (CNN14 25, HuBERT 15, CRNN 40) and no hyperparameter search for any model.
-- **Grouping unit.** The recording letter is the finest grouping the dataset supports; it doesn't expose subject IDs, so two letters could still come from one person.
+- **Grouping unit and duplicates.** The letter is the subject (dataset authors, as reported by Biswas 2026, github.com/tuggypetu/bowel-sound-benchmark). Subject `q` duplicates subject `b` (all 119 `q` clips match a `b` clip, r ≥ 0.9999). GroupKFold put `b` and `q` in the same test fold, so test scores are not leaked, but the inner validation split could separate them, and `b` is counted twice in pooled metrics and the bootstrap.
 
 ## Summary claim
 

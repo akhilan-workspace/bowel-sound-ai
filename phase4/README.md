@@ -1,6 +1,6 @@
 # Phase 4: leakage study grouped by recording letter (CPU)
 
-Phases 1–3 grouped the Kaggle clips by the **number** in the file name (`12_c.wav` → `12`). This phase groups them by the **letter** (`12_c.wav` → recording `c`), which is what identifies the source recording. Evidence:
+Phases 1–3 grouped the Kaggle clips by the **number** in the file name (`12_c.wav` → `12`). This phase groups them by the **letter** (`12_c.wav` → recording `c`), which is what identifies the source recording. (Later confirmed: the letter is the first letter of the subject code, and subject `q` duplicates subject `b`; see the note in the top-level README.) Evidence:
 
 - There are 19 letters, matching the 19 volunteers. Each letter's numbers run 0…n−1 without gaps.
 - Each letter uses one annotation style. Recordings a, b, d, e, f, g and n are untyped; the others are typed.

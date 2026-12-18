@@ -1,0 +1,100 @@
+{
+  "figshare_to-kaggle_crnn": {
+    "threshold": 0.3,
+    "median": 1,
+    "merge_gap_ms": 0,
+    "min_event_ms": 0,
+    "valley": 0.1
+  },
+  "figshare_to-kaggle_gbdt": {
+    "threshold": 0.95,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 0,
+    "valley": 0.1
+  },
+  "kaggle_pseudo_crnn": {
+    "threshold": 0.85,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 20,
+    "valley": 0.1
+  },
+  "kaggle_pseudo_gbdt": {
+    "threshold": 0.85,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 0,
+    "valley": 0.25
+  },
+  "kaggle_random_crnn": {
+    "threshold": 0.85,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 20,
+    "valley": 0.1
+  },
+  "kaggle_random_gbdt": {
+    "threshold": 0.85,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 0,
+    "valley": 0.1
+  },
+  "kaggle_subject_crnn": {
+    "threshold": 0.85,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 0,
+    "valley": 0.1
+  },
+  "kaggle_subject_crnn_aug": {
+    "threshold": 0.85,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 20,
+    "valley": 0.1
+  },
+  "kaggle_subject_gbdt": {
+    "threshold": 0.95,
+    "median": 1,
+    "merge_gap_ms": 0,
+    "min_event_ms": 0,
+    "valley": 0.0
+  },
+  "kaggle_subject_gbdt_aug": {
+    "threshold": 0.85,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 0,
+    "valley": 0.25
+  },
+  "kaggle_to-figshare_crnn": {
+    "threshold": 0.95,
+    "median": 5,
+    "merge_gap_ms": 50,
+    "min_event_ms": 20,
+    "valley": 0.0
+  },
+  "kaggle_to-figshare_crnn_aug": {
+    "threshold": 0.95,
+    "median": 5,
+    "merge_gap_ms": 50,
+    "min_event_ms": 20,
+    "valley": 0.0
+  },
+  "kaggle_to-figshare_gbdt": {
+    "threshold": 0.95,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 20,
+    "valley": 0.0
+  },
+  "kaggle_to-figshare_gbdt_aug": {
+    "threshold": 0.95,
+    "median": 1,
+    "merge_gap_ms": 50,
+    "min_event_ms": 20,
+    "valley": 0.0
+  }
+}

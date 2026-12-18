@@ -1,0 +1,46 @@
+{
+  "frame_AP": 0.5748755543769295,
+  "frame_ROC_AUC": 0.78239371269009,
+  "frame_F1": 0.44513728251030876,
+  "frame_precision": 0.7325215746542144,
+  "frame_recall": 0.3197085865830126,
+  "frame_accuracy": 0.8586270138484685,
+  "event_F1": 0.524187894367843,
+  "event_precision": 0.3969911504424779,
+  "event_recall": 0.7713204951856947,
+  "rate_MAE_per_min": 41.403440133067875,
+  "rate_R2": -5.285469198994116,
+  "n_clips": 7,
+  "pos_frac": 0.17737424543600894,
+  "ci95": {
+    "frame_AP": [
+      0.41355756875268274,
+      0.7934882321511729
+    ],
+    "frame_F1": [
+      0.3589220564497173,
+      0.5252112329441361
+    ],
+    "event_F1": [
+      0.3441441441441441,
+      0.6105827425211828
+    ],
+    "rate_MAE_per_min": [
+      24.353918471962384,
+      69.3435587491283
+    ]
+  },
+  "tag": "kaggle_to-figshare_crnn_aug",
+  "data": "kaggle",
+  "test_data": "figshare",
+  "protocol": "subject",
+  "model": "crnn",
+  "aug": true,
+  "folds": [
+    {
+      "fold": "external",
+      "thr": 0.95
+    }
+  ],
+  "minutes": 13.8
+}

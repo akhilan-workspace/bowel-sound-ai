@@ -1,0 +1,14 @@
+{
+  "gbdt: random vs subject (per-recording AP)": {
+    "n": 19,
+    "median_diff": 0.02779076598824204,
+    "W": 0.0,
+    "p": 3.814697265625e-06
+  },
+  "crnn: random vs subject (per-recording AP)": {
+    "n": 19,
+    "median_diff": 0.01024312728914667,
+    "W": 40.0,
+    "p": 0.025821685791015625
+  }
+}

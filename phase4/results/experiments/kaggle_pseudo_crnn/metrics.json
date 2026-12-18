@@ -1,0 +1,133 @@
+{
+  "frame_AP": 0.7736997642940431,
+  "frame_ROC_AUC": 0.9595930788669215,
+  "frame_F1": 0.691294992888662,
+  "frame_precision": 0.7685695750891989,
+  "frame_recall": 0.6281397044204388,
+  "frame_accuracy": 0.9475536390277752,
+  "event_F1": 0.5847705496722139,
+  "event_precision": 0.8278126784694461,
+  "event_recall": 0.4520505223764229,
+  "rate_MAE_per_min": 66.48575305291725,
+  "rate_R2": 0.24651010558934827,
+  "n_clips": 1606,
+  "pos_frac": 0.09348649033784998,
+  "ci95": {
+    "frame_AP": [
+      0.7090958799919334,
+      0.8407043433852108
+    ],
+    "frame_F1": [
+      0.6171101141087969,
+      0.7356849479169112
+    ],
+    "event_F1": [
+      0.5264204570420059,
+      0.6271894314685075
+    ],
+    "rate_MAE_per_min": [
+      47.59780291091129,
+      86.14548421972951
+    ]
+  },
+  "tag": "kaggle_pseudo_crnn",
+  "data": "kaggle",
+  "test_data": null,
+  "protocol": "pseudo",
+  "model": "crnn",
+  "aug": false,
+  "folds": [
+    {
+      "fold": 0,
+      "thr": 0.9,
+      "n_test": 325,
+      "frame_AP": 0.8576553237118905,
+      "frame_ROC_AUC": 0.980517869697118,
+      "frame_F1": 0.7789721690472684,
+      "frame_precision": 0.7486555335409001,
+      "frame_recall": 0.8118477593615715,
+      "frame_accuracy": 0.9540451588212783,
+      "event_F1": 0.5962039449199852,
+      "event_precision": 0.8326403326403327,
+      "event_recall": 0.4643478260869565,
+      "rate_MAE_per_min": 89.55223880597016,
+      "rate_R2": 0.21160074438880927,
+      "n_clips": 325,
+      "pos_frac": 0.09974741676234214
+    },
+    {
+      "fold": 1,
+      "thr": 0.9,
+      "n_test": 323,
+      "frame_AP": 0.7356993419008271,
+      "frame_ROC_AUC": 0.9663628334623039,
+      "frame_F1": 0.6443656022976855,
+      "frame_precision": 0.7677133655394525,
+      "frame_recall": 0.5551673944687046,
+      "frame_accuracy": 0.967576975802104,
+      "event_F1": 0.5202863961813842,
+      "event_precision": 0.8605263157894737,
+      "event_recall": 0.3728620296465222,
+      "rate_MAE_per_min": 50.92186128182617,
+      "rate_R2": 0.20751520735542106,
+      "n_clips": 323,
+      "pos_frac": 0.0529088304606996
+    },
+    {
+      "fold": 2,
+      "thr": 0.9,
+      "n_test": 321,
+      "frame_AP": 0.7474238903091045,
+      "frame_ROC_AUC": 0.963010340981016,
+      "frame_F1": 0.6819376642883965,
+      "frame_precision": 0.7031945788964182,
+      "frame_recall": 0.661928193912885,
+      "frame_accuracy": 0.9474899645076796,
+      "event_F1": 0.5665499124343257,
+      "event_precision": 0.8158890290037831,
+      "event_recall": 0.4339369550637156,
+      "rate_MAE_per_min": 83.13572325289442,
+      "rate_R2": 0.13761743559670747,
+      "n_clips": 321,
+      "pos_frac": 0.08504207932301111
+    },
+    {
+      "fold": 3,
+      "thr": 0.85,
+      "n_test": 323,
+      "frame_AP": 0.7062646482528678,
+      "frame_ROC_AUC": 0.961792064031017,
+      "frame_F1": 0.6273274133486108,
+      "frame_precision": 0.7348993288590604,
+      "frame_recall": 0.5472263868065967,
+      "frame_accuracy": 0.9599217534617932,
+      "event_F1": 0.5723598435462842,
+      "event_precision": 0.8693069306930693,
+      "event_recall": 0.42662779397473277,
+      "rate_MAE_per_min": 55.080633981793824,
+      "rate_R2": 0.22535409170209253,
+      "n_clips": 323,
+      "pos_frac": 0.06164225313063167
+    },
+    {
+      "fold": 4,
+      "thr": 0.9,
+      "n_test": 314,
+      "frame_AP": 0.8180835994064498,
+      "frame_ROC_AUC": 0.9436261715330696,
+      "frame_F1": 0.670582255605128,
+      "frame_precision": 0.8519156263452432,
+      "frame_recall": 0.5528962562860867,
+      "frame_accuracy": 0.9075799347212979,
+      "event_F1": 0.6363214119832792,
+      "event_precision": 0.7946635730858469,
+      "event_recall": 0.530596436870643,
+      "rate_MAE_per_min": 53.332065785721085,
+      "rate_R2": 0.3756303158602746,
+      "n_clips": 314,
+      "pos_frac": 0.17013657825522072
+    }
+  ],
+  "minutes": 21.4,
+  "ci95_unit": "frame_AP: recording (letter); other metrics: pseudo-cluster"
+}

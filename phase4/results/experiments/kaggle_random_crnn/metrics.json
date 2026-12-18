@@ -1,0 +1,133 @@
+{
+  "frame_AP": 0.8487383041564481,
+  "frame_ROC_AUC": 0.9747281162343611,
+  "frame_F1": 0.7596671234250192,
+  "frame_precision": 0.7662486515641855,
+  "frame_recall": 0.7531976936841408,
+  "frame_accuracy": 0.9554469247783498,
+  "event_F1": 0.6053206273575541,
+  "event_precision": 0.8328325594099972,
+  "event_recall": 0.4754405114610947,
+  "rate_MAE_per_min": 63.30737346889464,
+  "rate_R2": 0.2727078891619956,
+  "n_clips": 1606,
+  "pos_frac": 0.09348649033784998,
+  "ci95": {
+    "frame_AP": [
+      0.7915843635675213,
+      0.8729846825407638
+    ],
+    "frame_F1": [
+      0.6462074974567565,
+      0.8104672905903442
+    ],
+    "event_F1": [
+      0.5558687995441993,
+      0.6499839279862006
+    ],
+    "rate_MAE_per_min": [
+      45.28899207133372,
+      82.06393887563144
+    ]
+  },
+  "tag": "kaggle_random_crnn",
+  "data": "kaggle",
+  "test_data": null,
+  "protocol": "random",
+  "model": "crnn",
+  "aug": false,
+  "folds": [
+    {
+      "fold": 0,
+      "thr": 0.9,
+      "n_test": 322,
+      "frame_AP": 0.8264254157202883,
+      "frame_ROC_AUC": 0.9768009679642443,
+      "frame_F1": 0.7331342053764548,
+      "frame_precision": 0.7606326138063689,
+      "frame_recall": 0.7075546719681909,
+      "frame_accuracy": 0.959967244522728,
+      "event_F1": 0.6060248080330773,
+      "event_precision": 0.8287560581583199,
+      "event_recall": 0.4776536312849162,
+      "rate_MAE_per_min": 53.1194956892556,
+      "rate_R2": 0.33435376226503766,
+      "n_clips": 322,
+      "pos_frac": 0.07771700503692716
+    },
+    {
+      "fold": 1,
+      "thr": 0.9,
+      "n_test": 321,
+      "frame_AP": 0.8705242987529344,
+      "frame_ROC_AUC": 0.9784067199276568,
+      "frame_F1": 0.7899676630649105,
+      "frame_precision": 0.7988514914659436,
+      "frame_recall": 0.7812792511700468,
+      "frame_accuracy": 0.9587266161404814,
+      "event_F1": 0.5832558139534884,
+      "event_precision": 0.8206806282722513,
+      "event_recall": 0.4523809523809524,
+      "rate_MAE_per_min": 71.0466359789836,
+      "rate_R2": 0.2212160945432884,
+      "n_clips": 321,
+      "pos_frac": 0.09934749926380558
+    },
+    {
+      "fold": 2,
+      "thr": 0.85,
+      "n_test": 321,
+      "frame_AP": 0.838619026305382,
+      "frame_ROC_AUC": 0.9702882858951657,
+      "frame_F1": 0.7525204209286923,
+      "frame_precision": 0.7216654904728299,
+      "frame_recall": 0.7861316113161132,
+      "frame_accuracy": 0.9478774352536383,
+      "event_F1": 0.6138519924098671,
+      "event_precision": 0.8067331670822943,
+      "event_recall": 0.49540581929555894,
+      "rate_MAE_per_min": 63.60719765657694,
+      "rate_R2": 0.2922774095663978,
+      "n_clips": 321,
+      "pos_frac": 0.10080438926861023
+    },
+    {
+      "fold": 3,
+      "thr": 0.9,
+      "n_test": 321,
+      "frame_AP": 0.8314881948875202,
+      "frame_ROC_AUC": 0.9715141907704522,
+      "frame_F1": 0.7358015815959741,
+      "frame_precision": 0.7601188265874489,
+      "frame_recall": 0.7129919888540578,
+      "frame_accuracy": 0.9544334402752592,
+      "event_F1": 0.6017250126839169,
+      "event_precision": 0.8682284040995608,
+      "event_recall": 0.46040372670807456,
+      "rate_MAE_per_min": 63.88617659366719,
+      "rate_R2": 0.20120820030092001,
+      "n_clips": 321,
+      "pos_frac": 0.08899428093178965
+    },
+    {
+      "fold": 4,
+      "thr": 0.9,
+      "n_test": 321,
+      "frame_AP": 0.8693455267600986,
+      "frame_ROC_AUC": 0.9771399569087491,
+      "frame_F1": 0.7782052288607992,
+      "frame_precision": 0.7935948759007205,
+      "frame_recall": 0.7634011090573013,
+      "frame_accuracy": 0.9562158057066692,
+      "event_F1": 0.6217472118959109,
+      "event_precision": 0.8436317780580076,
+      "event_recall": 0.4922737306843267,
+      "rate_MAE_per_min": 64.9090993629981,
+      "rate_R2": 0.31512324960215576,
+      "n_clips": 321,
+      "pos_frac": 0.10061840331055005
+    }
+  ],
+  "minutes": 26.7,
+  "ci95_unit": "frame_AP: recording (letter); other metrics: pseudo-cluster"
+}

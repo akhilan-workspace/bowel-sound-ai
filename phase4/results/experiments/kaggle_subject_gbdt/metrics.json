@@ -1,0 +1,133 @@
+{
+  "frame_AP": 0.5173140300447159,
+  "frame_ROC_AUC": 0.8423875582448088,
+  "frame_F1": 0.45678927466483327,
+  "frame_precision": 0.4745375330333548,
+  "frame_recall": 0.44032076347007754,
+  "frame_accuracy": 0.9020959957373779,
+  "event_F1": 0.45070703047201754,
+  "event_precision": 0.6235877652245798,
+  "event_recall": 0.35287696865741464,
+  "rate_MAE_per_min": 86.76418653928366,
+  "rate_R2": 0.07705481108964007,
+  "n_clips": 1606,
+  "pos_frac": 0.09348649033784998,
+  "ci95": {
+    "frame_AP": [
+      0.47361999206181676,
+      0.6263130482053482
+    ],
+    "frame_F1": [
+      0.36315795294021025,
+      0.5307794105808471
+    ],
+    "event_F1": [
+      0.40442918578611253,
+      0.47461731929613743
+    ],
+    "rate_MAE_per_min": [
+      67.38032704832457,
+      105.89728497751354
+    ]
+  },
+  "tag": "kaggle_subject_gbdt",
+  "data": "kaggle",
+  "test_data": null,
+  "protocol": "subject",
+  "model": "gbdt",
+  "aug": false,
+  "folds": [
+    {
+      "fold": 0,
+      "thr": 0.85,
+      "n_test": 427,
+      "frame_AP": 0.5978029997021115,
+      "frame_ROC_AUC": 0.8228081636653353,
+      "frame_F1": 0.42917264466762317,
+      "frame_precision": 0.7721562553777319,
+      "frame_recall": 0.29717199814557255,
+      "frame_accuracy": 0.8609295443158913,
+      "event_F1": 0.4,
+      "event_precision": 0.7335958005249343,
+      "event_recall": 0.2749631087063453,
+      "rate_MAE_per_min": 94.86525219336573,
+      "rate_R2": -0.09571049310378488,
+      "n_clips": 427,
+      "pos_frac": 0.17592366038659163
+    },
+    {
+      "fold": 1,
+      "thr": 0.5499999999999999,
+      "n_test": 350,
+      "frame_AP": 0.5379498006039148,
+      "frame_ROC_AUC": 0.9531591322163954,
+      "frame_F1": 0.33752913752913755,
+      "frame_precision": 0.21244131455399062,
+      "frame_recall": 0.8208616780045351,
+      "frame_accuracy": 0.9394029850746268,
+      "event_F1": 0.5004468275245756,
+      "event_precision": 0.3878116343490305,
+      "event_recall": 0.7052896725440806,
+      "rate_MAE_per_min": 35.90618336886994,
+      "rate_R2": -0.38016537953182516,
+      "n_clips": 350,
+      "pos_frac": 0.018805970149253733
+    },
+    {
+      "fold": 2,
+      "thr": 0.75,
+      "n_test": 276,
+      "frame_AP": 0.571311871061797,
+      "frame_ROC_AUC": 0.8813085813649335,
+      "frame_F1": 0.3624701021961296,
+      "frame_precision": 0.243642209880152,
+      "frame_recall": 0.7075551782682513,
+      "frame_accuracy": 0.8942966327781383,
+      "event_F1": 0.4892541087231353,
+      "event_precision": 0.4892541087231353,
+      "event_recall": 0.4892541087231353,
+      "rate_MAE_per_min": 69.65174129353234,
+      "rate_R2": -0.02374028811633422,
+      "n_clips": 276,
+      "pos_frac": 0.042468815343572
+    },
+    {
+      "fold": 3,
+      "thr": 0.85,
+      "n_test": 278,
+      "frame_AP": 0.655366858267924,
+      "frame_ROC_AUC": 0.9465269966254218,
+      "frame_F1": 0.5430618511478287,
+      "frame_precision": 0.43176005580097654,
+      "frame_recall": 0.7316784869976359,
+      "frame_accuracy": 0.94407459107341,
+      "event_F1": 0.5727762803234501,
+      "event_precision": 0.6967213114754098,
+      "event_recall": 0.4862700228832952,
+      "rate_MAE_per_min": 55.835928272307534,
+      "rate_R2": 0.2998178610051797,
+      "n_clips": 278,
+      "pos_frac": 0.045420380113819395
+    },
+    {
+      "fold": 4,
+      "thr": 0.75,
+      "n_test": 275,
+      "frame_AP": 0.6614563753283097,
+      "frame_ROC_AUC": 0.8795978763625004,
+      "frame_F1": 0.5664278956615759,
+      "frame_precision": 0.7060309973045822,
+      "frame_recall": 0.47291807718348,
+      "frame_accuracy": 0.8839258254183627,
+      "event_F1": 0.3997387328543435,
+      "event_precision": 0.8225806451612904,
+      "event_recall": 0.2640207075064711,
+      "rate_MAE_per_min": 187.35413839891456,
+      "rate_R2": -0.47133765791822024,
+      "n_clips": 275,
+      "pos_frac": 0.16032564450474898
+    }
+  ],
+  "minutes": 1.5,
+  "ci95_unit": "frame_AP: recording (letter); other metrics: pseudo-cluster"
+}

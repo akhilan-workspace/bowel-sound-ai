@@ -1,0 +1,133 @@
+{
+  "frame_AP": 0.6147631635404747,
+  "frame_ROC_AUC": 0.8517392193069259,
+  "frame_F1": 0.5955885065102726,
+  "frame_precision": 0.6715604724671436,
+  "frame_recall": 0.5350586519981444,
+  "frame_accuracy": 0.9320706554401096,
+  "event_F1": 0.5635664266692968,
+  "event_precision": 0.7667740203972088,
+  "event_recall": 0.4455013254327148,
+  "rate_MAE_per_min": 71.05815877028309,
+  "rate_R2": 0.2028388712894379,
+  "n_clips": 1606,
+  "pos_frac": 0.09348649033784998,
+  "ci95": {
+    "frame_AP": [
+      0.5481779984244474,
+      0.7730341604072956
+    ],
+    "frame_F1": [
+      0.47954925130164694,
+      0.6719149362032362
+    ],
+    "event_F1": [
+      0.5038012838290576,
+      0.597729654853077
+    ],
+    "rate_MAE_per_min": [
+      53.09639348514489,
+      89.3424975461565
+    ]
+  },
+  "tag": "kaggle_subject_crnn_aug",
+  "data": "kaggle",
+  "test_data": null,
+  "protocol": "subject",
+  "model": "crnn",
+  "aug": true,
+  "folds": [
+    {
+      "fold": 0,
+      "thr": 0.9,
+      "n_test": 427,
+      "frame_AP": 0.6728191230742927,
+      "frame_ROC_AUC": 0.8433197806403239,
+      "frame_F1": 0.471381119722717,
+      "frame_precision": 0.862883327458583,
+      "frame_recall": 0.32425988476058015,
+      "frame_accuracy": 0.8720565789320377,
+      "event_F1": 0.48619161268325944,
+      "event_precision": 0.7922222222222223,
+      "event_recall": 0.35071323167732416,
+      "rate_MAE_per_min": 85.35775455276313,
+      "rate_R2": -0.047207236930355334,
+      "n_clips": 427,
+      "pos_frac": 0.17592366038659163
+    },
+    {
+      "fold": 1,
+      "thr": 0.85,
+      "n_test": 350,
+      "frame_AP": 0.589739060601936,
+      "frame_ROC_AUC": 0.9888772915559536,
+      "frame_F1": 0.4706758517966859,
+      "frame_precision": 0.31225296442687744,
+      "frame_recall": 0.9554043839758125,
+      "frame_accuracy": 0.9595877754086709,
+      "event_F1": 0.5829514207149403,
+      "event_precision": 0.45821325648414984,
+      "event_recall": 0.801007556675063,
+      "rate_MAE_per_min": 32.494669509594885,
+      "rate_R2": -0.20429943089342095,
+      "n_clips": 350,
+      "pos_frac": 0.018805970149253733
+    },
+    {
+      "fold": 2,
+      "thr": 0.9,
+      "n_test": 276,
+      "frame_AP": 0.7688399262160877,
+      "frame_ROC_AUC": 0.9755177077686807,
+      "frame_F1": 0.6929541047188106,
+      "frame_precision": 0.7037199124726478,
+      "frame_recall": 0.6825127334465195,
+      "frame_accuracy": 0.9743132165260653,
+      "event_F1": 0.6324921135646688,
+      "event_precision": 0.8406708595387841,
+      "event_recall": 0.506953223767383,
+      "rate_MAE_per_min": 44.992429158555055,
+      "rate_R2": 0.16497737062922013,
+      "n_clips": 276,
+      "pos_frac": 0.042468815343572
+    },
+    {
+      "fold": 3,
+      "thr": 0.95,
+      "n_test": 278,
+      "frame_AP": 0.7993018196318291,
+      "frame_ROC_AUC": 0.98431007294301,
+      "frame_F1": 0.7152765427707629,
+      "frame_precision": 0.6518638573743922,
+      "frame_recall": 0.7923561859732072,
+      "frame_accuracy": 0.9713482944987294,
+      "event_F1": 0.6575901974132063,
+      "event_precision": 0.8117647058823529,
+      "event_recall": 0.5526315789473685,
+      "rate_MAE_per_min": 47.56791581660046,
+      "rate_R2": 0.3844286970105173,
+      "n_clips": 278,
+      "pos_frac": 0.045420380113819395
+    },
+    {
+      "fold": 4,
+      "thr": 0.75,
+      "n_test": 275,
+      "frame_AP": 0.8011759503611142,
+      "frame_ROC_AUC": 0.9448828525078358,
+      "frame_F1": 0.7149433030200966,
+      "frame_precision": 0.711349419124218,
+      "frame_recall": 0.71857368539833,
+      "frame_accuracy": 0.908132066938037,
+      "event_F1": 0.5577264653641208,
+      "event_precision": 0.8886792452830189,
+      "event_recall": 0.40638481449525454,
+      "rate_MAE_per_min": 147.84260515603802,
+      "rate_R2": -0.2205571819158667,
+      "n_clips": 275,
+      "pos_frac": 0.16032564450474898
+    }
+  ],
+  "minutes": 47.8,
+  "ci95_unit": "frame_AP: recording (letter); other metrics: pseudo-cluster"
+}

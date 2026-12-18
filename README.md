@@ -6,13 +6,15 @@ Akhilan S K (MD24B001) and Nithilarasu A P (MD24B026) · MD5001 AI in Medicine �
 
 This repository contains the code, result tables and figures for our course project. The project detects bowel sounds in abdominal audio, one 10 ms frame at a time. It compares five models under leak-free evaluation and tests them zero-shot on a second recording device.
 
+> **Correction (December 2026).** Phases 1–3 group the Kaggle clips by the *number* in each file name (`12_c.wav` → `12`). The *letter* (`c`) is what identifies the source recording; the evidence is in [phase4/README.md](phase4/README.md). Grouping by number does not keep a recording out of both train and test, so the phase 1–3 "grouped" and "leak-free" results below are **not** leak-free. By letter, 321 of 321 official test clips (100%) come from recordings that are also in training. Phase 4 repeats the leakage study grouped by letter: CRNN frame AP falls from 0.849 (random split) to 0.675 (recording held out). Phase 3 is being re-run by letter on a Kaggle GPU, and the tables below will be replaced once that run is done.
+
 ![Study design](figures/study_design.png)
 
-## Key results
+## Key results (phases 1–3, grouped by file-name number: see the correction above)
 
 | Finding | Number |
 | --- | --- |
-| Official test clips that come from recordings also used in training | 282 of 321 (88%) |
+| Official test clips that come from recordings also used in training | 282 of 321 (88%) by number; 321 of 321 (100%) by letter |
 | Event F1 under grouped 5-fold CV (Warsaw): CNN14 · CRNN · LightGBM · HuBERT | 0.696 · 0.695 · 0.663 · 0.658 |
 | YAMNet (1 s windows) probe, event F1 | 0.17–0.31 |
 | Zero-shot event F1 on a new device (Oldenburg): CNN14 · HuBERT · CRNN · LightGBM | 0.755 · 0.734 · 0.677 · 0.552 |
@@ -28,6 +30,8 @@ phase1/   LightGBM vs CRNN, leakage audit, grouped CV (CPU)       train_bowel.py
 phase2/   YAMNet probe, CRNN, CRNN+YAMNet fusion (CPU)            train_phase2.py + results/
 phase3/   LightGBM, CRNN, CNN14, HuBERT; CIs; external test;      phase3.py + make_figs.py + results/
           leave-one-subject-out adaptation; error analysis (GPU)
+phase4/   leakage study grouped by recording letter; cross-dataset;  src/ pipeline + RESULTS.md + results/
+          device augmentation; event post-processing (CPU)
 figures/  study design figure
 ```
 
@@ -65,7 +69,7 @@ Every script has a `--quick` flag for a short smoke test.
 ## Method in brief
 
 - **Labels:** 200 frames of 10 ms per 2 s clip. A frame is positive if it overlaps an annotated sound (9.3% positive overall).
-- **Splits:** GroupKFold by recording prefix (primary). The official split and a random split are reported for comparison. The threshold and best epoch are chosen on a 15% grouped validation slice of the training data only.
+- **Splits (phases 1–3):** GroupKFold by the file-name number, which is not the recording (see the correction above). Phase 4 groups by the letter. The official split and a random split are reported for comparison. The threshold and best epoch are chosen on a 15% grouped validation slice of the training data only.
 - **Models:**
   - LightGBM on 321 log-mel and context features.
   - CRNN (4 conv blocks + BiGRU).

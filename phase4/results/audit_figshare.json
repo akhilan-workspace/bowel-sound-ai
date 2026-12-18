@@ -1,0 +1,32 @@
+{
+  "files": 7,
+  "corrupt": 0,
+  "silent_lt_-60dBFS": 0,
+  "clipped_gt_0.1pct": 0,
+  "sample_rates": {
+    "48000": 7
+  },
+  "total_min": 91.1,
+  "events": 2915,
+  "positive_events": 2908,
+  "untyped_events": 0,
+  "files_without_events": 0,
+  "bad_order": 0,
+  "out_of_range": 0,
+  "positive_time_frac": 0.1723,
+  "groups": 5,
+  "files_per_group": {
+    "080524001": 1,
+    "080524002": 1,
+    "100524001": 2,
+    "150524003": 1,
+    "300424001": 2
+  },
+  "events_per_min_by_group": {
+    "080524001": 18.6,
+    "080524002": 33.9,
+    "100524001": 19.4,
+    "150524003": 54.7,
+    "300424001": 63.1
+  }
+}

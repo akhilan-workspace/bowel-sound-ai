@@ -2,26 +2,30 @@
 
 **A leakage-controlled comparison of classical, deep and pretrained audio models**
 
-Akhilan S K (MD24B001) and Nithilarasu A P (MD24B026) · MD5001 AI in Medicine · IIT Madras · 2026
+Akhilan S K (MD24B001) and Nithilarasu A P (MD24B025) · MD5001 AI in Medicine · IIT Madras · 2026
 
 This repository contains the code, result tables and figures for our course project. The project detects bowel sounds in abdominal audio, one 10 ms frame at a time. It compares five models under leak-free evaluation and tests them zero-shot on a second recording device.
 
-> **Correction (December 2026).** Phases 1–3 group the Kaggle clips by the *number* in each file name (`12_c.wav` → `12`). The *letter* (`c`) is what identifies the source recording; the evidence is in [phase4/README.md](phase4/README.md). Grouping by number does not keep a recording out of both train and test, so the phase 1–3 "grouped" and "leak-free" results below are **not** leak-free. By letter, 321 of 321 official test clips (100%) come from recordings that are also in training. Phase 4 repeats the leakage study grouped by letter: CRNN frame AP falls from 0.849 (random split) to 0.675 (recording held out). Phase 3 is being re-run by letter on a Kaggle GPU (`phase3.py --group_by letter`, now the default; `--group_by number` reproduces the earlier runs), and the tables below will be replaced once that run is done. The final course report (November 2026) uses the phase 1–3 numbers below, including "427 recordings" (the number of distinct file-name numbers), so the same correction applies to it.
+> **Correction (December 2026).** Phases 1–3 group the Kaggle clips by the *number* in each file name (`12_c.wav` → `12`). The *letter* (`c`) is what identifies the source recording; the evidence is in [phase4/README.md](phase4/README.md). Grouping by number does not keep a recording out of both train and test, so the phase 1–3 "grouped" and "leak-free" results below are **not** leak-free. By letter, 321 of 321 official test clips (100%) come from recordings that are also in training. Phase 4 repeats the leakage study grouped by letter: CRNN frame AP falls from 0.849 (random split) to 0.675 (recording held out). Phase 3 was re-run by letter on a Kaggle GPU in December 2026 (`phase3.py --group_by letter`, now the default; `--group_by number` reproduces the earlier run), and the key results below come from that run. The phase 1–2 results and the earlier phase 3 run (`phase3/results/v3_number_grouped/`) are still grouped by number. The final course report (November 2026) uses the number-grouped phase 3 results, including "427 recordings" (the number of distinct file-name numbers; there are 19 recordings), so the same correction applies to it.
 
 ![Study design](figures/study_design.png)
 
-## Key results (phases 1–3, grouped by file-name number: see the correction above)
+## Key results (phase 3 re-run with each recording held out, December 2026)
 
 | Finding | Number |
 | --- | --- |
 | Official test clips that come from recordings also used in training | 282 of 321 (88%) by number; 321 of 321 (100%) by letter |
-| Event F1 under grouped 5-fold CV (Warsaw): CNN14 · CRNN · LightGBM · HuBERT | 0.696 · 0.695 · 0.663 · 0.658 |
-| YAMNet (1 s windows) probe, event F1 | 0.17–0.31 |
-| Zero-shot event F1 on a new device (Oldenburg): CNN14 · HuBERT · CRNN · LightGBM | 0.755 · 0.734 · 0.677 · 0.552 |
-| Frame-AUROC advantage of CNN14 over CRNN on the new device | +0.016 |
-| Recall for sounds shorter than 15 ms (all models) | 0.46–0.54 |
+| Event F1, recording held out (grouped 5-fold, Warsaw): CNN14 · CRNN · HuBERT · LightGBM | 0.668 · 0.642 · 0.586 · 0.563 |
+| Inflation from a random (leaky) split, event F1: LightGBM · HuBERT · CRNN · CNN14 | +0.118 · +0.083 · +0.058 · +0.025 |
+| Zero-shot event F1 on a new device (Oldenburg): CNN14 · HuBERT · CRNN · LightGBM | 0.760 · 0.742 · 0.570 · 0.401 |
+| Same, threshold calibrated for event F1 on each recording's first 2 min: CNN14 · HuBERT · CRNN · LightGBM | 0.764 · 0.763 · 0.748 · 0.728 |
+| Frame-AUROC advantage of CNN14 over CRNN on the new device | +0.023 |
+| Recall for sounds shorter than 15 ms (all models) | 0.39–0.50 |
+| YAMNet (1 s windows) probe, event F1 (phase 2, grouped by number) | 0.17–0.31 |
 
-The take-home message: learned features transfer to a new device better than decision thresholds do, so thresholds should be calibrated for each device.
+The calibrated row is scored on the audio after the first 2 minutes; zero-shot on that same audio is 0.758 · 0.738 · 0.560 · 0.397. Details: [phase3/results/NOTES.md](phase3/results/NOTES.md) and [phase3/results/calibration/NOTES.md](phase3/results/calibration/NOTES.md).
+
+The take-home message: learned features transfer to a new device better than decision thresholds do. Choosing the threshold on 2 minutes of labelled audio from the new device closes most of the gap between models.
 
 ## Repository layout
 
@@ -31,6 +35,7 @@ phase2/   YAMNet probe, CRNN, CRNN+YAMNet fusion (CPU)            train_phase2.p
 phase3/   LightGBM, CRNN, CNN14, HuBERT; CIs; external test;      phase3.py + make_figs.py + results/
           leave-one-subject-out adaptation; error analysis (GPU)
           calibrate.py: per-device threshold calibration on Oldenburg -> results/calibration/NOTES.md
+          results/v3_number_grouped/: the earlier run grouped by file-name number (leaky)
 phase4/   leakage study grouped by recording letter; cross-dataset;  src/ pipeline + RESULTS.md + results/
           device augmentation; event post-processing (CPU)
 figures/  study design figure
@@ -47,7 +52,7 @@ The audio is not redistributed here. Download it from the original sources and r
 
 ## How to run
 
-The scripts were run as Kaggle notebooks: Phases 1–2 on CPU, Phase 3 on a Tesla T4 GPU.
+The scripts were run as Kaggle notebooks: Phases 1–2 on CPU, Phase 3 on a Tesla T4 GPU, and the calibration on CPU.
 
 ```bash
 pip install -r requirements.txt
@@ -58,8 +63,11 @@ python phase1/train_bowel.py --data /path/to/bowel-sounds --out out/phase1
 # Phase 2: YAMNet (TensorFlow SavedModel from Kaggle Models google/yamnet) vs CRNN vs fusion (CPU, about 6 h)
 python phase2/train_phase2.py --data /path/to/bowel-sounds --yamnet /path/to/yamnet --epochs 20 --seeds 1 --out out/phase2
 
-# Phase 3: all models, 3 seeds, external test and adaptation (GPU, about 4 h)
-python phase3/phase3.py --data /path/to/bowel-sounds --loso_seeds 1 --out out/phase3
+# Phase 3: all models, 3 seeds, external test and adaptation (GPU, about 5 h); groups by recording letter by default
+python phase3/phase3.py --data /path/to/bowel-sounds --out out/phase3
+
+# Per-device threshold calibration on the saved Oldenburg predictions (CPU, about 6 min)
+python phase3/calibrate.py --pred out/phase3 --old out/oldenburg --out out/calibration
 
 # Re-draw the Phase 3 figures from the CSVs in phase3/results
 python phase3/make_figs.py
@@ -70,7 +78,7 @@ Every script has a `--quick` flag for a short smoke test.
 ## Method in brief
 
 - **Labels:** 200 frames of 10 ms per 2 s clip. A frame is positive if it overlaps an annotated sound (9.3% positive overall).
-- **Splits (phases 1–3):** GroupKFold by the file-name number, which is not the recording (see the correction above). Phase 4 groups by the letter. The official split and a random split are reported for comparison. The threshold and best epoch are chosen on a 15% grouped validation slice of the training data only.
+- **Splits:** GroupKFold by recording, i.e. the file-name letter (phase 3 re-run and phase 4). Phases 1–2 and the earlier phase 3 run grouped by the file-name number, which is not the recording (see the correction above). The official split and a random split are reported for comparison. The threshold and best epoch are chosen on a 15% grouped validation slice of the training data only.
 - **Models:**
   - LightGBM on 321 log-mel and context features.
   - CRNN (4 conv blocks + BiGRU).

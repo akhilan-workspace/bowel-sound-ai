@@ -1,7 +1,7 @@
 # Per-device threshold calibration on Oldenburg
 
-**Script:** `phase3/calibrate.py`. **Run:** Kaggle notebook `oldenburg-threshold-calibration`, version 1 (CPU, 346 s, 18 Dec 2026).
-**Input:** the saved zero-shot Oldenburg predictions of `notebook98cfb36f44` version 3 (`ext_*_grouped_s*.npz`, the mean of the 5 Warsaw-trained fold models per seed) and `external.csv`. No retraining. These phase 3 models were grouped by file-name number (see the README correction); the experiment will be repeated on the letter-grouped run.
+**Script:** `phase3/calibrate.py`. **Run:** Kaggle notebook `phase3-letter-results-and-calibration`, version 1 (CPU, 350 s, 19 Dec 2026).
+**Input:** the saved zero-shot Oldenburg predictions of `notebook98cfb36f44` version 4 (`ext_*_grouped_s*.npz`, the mean of the 5 Warsaw-trained fold models per seed, grouped by recording letter) and its `external.csv`. No retraining. The earlier run on the number-grouped models is in `../v3_number_grouped/calibration/NOTES.md`.
 
 ## Design
 For each Oldenburg recording, model and seed, the first C seconds of labelled audio choose the threshold and the rest is evaluated:
@@ -12,57 +12,65 @@ For each Oldenburg recording, model and seed, the first C seconds of labelled au
 
 Events are scored with phase 3's external metric code. Annotated events starting inside the calibration window are excluded. C = 120 s is primary; 60 s and 300 s are a sensitivity check. Means are over 7 recordings, then mean and SD over 3 seeds. Paired columns compare each method with zero-shot over 21 recording x seed pairs.
 
-Sanity check: rescoring zero-shot on whole recordings reproduces `external.csv` (max |difference| 0.0014 event F1, from float16 storage).
+Sanity check: rescoring zero-shot on whole recordings reproduces `external.csv` (max |difference| 0.0028 event F1, from float16 storage).
 
 ## Findings (C = 120 s)
-- Calibrating for frame F1 lowers event F1 for CNN14 (0.753 to 0.606), HuBERT (0.731 to 0.574) and the CRNN (0.665 to 0.640). It picks low thresholds (0.09-0.40) that fragment events (57-72 false alarms per minute). The frame-F1 oracle is no better, so the criterion, not the 2-minute window, is the problem.
-- Calibrating for event F1 raises event F1 for every model: CNN14 0.763, HuBERT 0.757, CRNN 0.745, LightGBM 0.719. Gains are largest for the weaker models (CRNN +0.080, better in 17 of 21 pairs; LightGBM +0.173, 18 of 21) and negligible for CNN14 (+0.010, 12 of 21). The spread between models shrinks from 0.21 to 0.04.
-- 60 s and 300 s give the same pattern.
+- Calibrating for event F1 raises event F1 for every model: CNN14 0.764, HuBERT 0.763, CRNN 0.748, LightGBM 0.728 (zero-shot on the same audio: 0.758, 0.738, 0.560, 0.397).
+- The gain is largest for the models whose Warsaw threshold transferred worst: CRNN +0.188 (better in 19 of 21 pairs), LightGBM +0.331 (17 of 21). It is small for HuBERT (+0.025, 16 of 21) and negligible for CNN14 (+0.006, 9 of 21).
+- The spread between models shrinks from 0.361 (zero-shot) to 0.036. The seed SD for CRNN falls from 0.097 to 0.019 and for LightGBM from 0.101 to 0.014.
+- Calibrating for frame F1 picks low thresholds (mean 0.13-0.37) that fragment events (65-82 false alarms per minute). It lowers event F1 for CNN14 and HuBERT. The frame-F1 oracle is no better, so the criterion, not the 2-minute window, is the problem.
+- 60 s and 300 s give the same pattern; with 300 s, event-F1 calibration beats zero-shot for LightGBM in 21 of 21 pairs and for CRNN in 20 of 21.
 - Caveats: 7 recordings from 4 subjects; the SD reflects training seeds only; external precision uses the lenient phase 3 rule.
+
+## Files
+- `calibration_summary.csv`: per C, model and method, mean and SD over seeds of the recording means.
+- `calibration_paired.csv`: each method minus zero-shot, over 21 recording x seed pairs.
+- `calibration_per_recording.csv`: every recording, model, seed, C and method.
+- `sanity_zero_shot_full.csv`: whole-recording zero-shot rescoring, compared with `external.csv`.
 
 ## Printed output (verbatim)
 ```
-sanity: max |event F1 here - external.csv| = 0.0014
+sanity: max |event F1 here - external.csv| = 0.0028
  model           method  event_f1_mean  event_f1_std  event_recall_mean  fa_per_min_mean  threshold_mean
- cnn14       calibrated         0.6058        0.0137             0.8627          69.1942          0.2548
- cnn14 calibrated_event         0.7632        0.0109             0.8715          38.0941          0.8298
- cnn14           oracle         0.6141        0.0131             0.8551          60.5691          0.2155
- cnn14        zero_shot         0.7528        0.0123             0.8752          44.1943          0.8417
-  crnn       calibrated         0.6402        0.0099             0.8813          57.1993          0.1202
-  crnn calibrated_event         0.7446        0.0127             0.8276          36.2641          0.5845
-  crnn           oracle         0.6453        0.0006             0.8789          53.8225          0.1107
-  crnn        zero_shot         0.6646        0.0167             0.6276          26.1331          0.8583
-hubert       calibrated         0.5737        0.0134             0.8318          72.3615          0.3952
-hubert calibrated_event         0.7571        0.0064             0.8475          34.2638          0.8917
-hubert           oracle         0.6033        0.0034             0.8519          63.3781          0.3750
-hubert        zero_shot         0.7307        0.0047             0.8824          47.1176          0.8583
-  lgbm       calibrated         0.6031        0.0088             0.8449          60.3758          0.0929
-  lgbm calibrated_event         0.7192        0.0112             0.7822          44.0111          0.3810
-  lgbm           oracle         0.5967        0.0017             0.8468          60.6902          0.0929
-  lgbm        zero_shot         0.5466        0.0205             0.5074          34.2123          0.6667
+ cnn14       calibrated         0.6083        0.0133             0.8752          68.8239          0.2786
+ cnn14 calibrated_event         0.7641        0.0083             0.8605          37.3345          0.8119
+ cnn14           oracle         0.6202        0.0229             0.8709          64.6019          0.2833
+ cnn14        zero_shot         0.7580        0.0120             0.7946          32.9917          0.8750
+  crnn       calibrated         0.6133        0.0418             0.8639          64.5418          0.1917
+  crnn calibrated_event         0.7480        0.0189             0.8426          39.9294          0.6083
+  crnn           oracle         0.6184        0.0414             0.8406          55.0348          0.1845
+  crnn        zero_shot         0.5600        0.0972             0.5037          22.2213          0.8917
+hubert       calibrated         0.5864        0.0188             0.8481          72.2386          0.3667
+hubert calibrated_event         0.7633        0.0045             0.8404          30.1245          0.8714
+hubert           oracle         0.5966        0.0020             0.8421          63.4458          0.3405
+hubert        zero_shot         0.7379        0.0037             0.8072          32.6762          0.9000
+  lgbm       calibrated         0.5551        0.0547             0.8412          81.5674          0.1262
+  lgbm calibrated_event         0.7283        0.0141             0.8166          48.0902          0.3810
+  lgbm           oracle         0.5638        0.0346             0.8378          71.6047          0.1345
+  lgbm        zero_shot         0.3973        0.1005             0.3690          28.8097          0.7750
  calib_s  model           method  d_event_f1_mean  n_better  n  d_recall_mean  d_fa_per_min_mean
-    60.0  cnn14       calibrated          -0.1406         0 21        -0.0185            23.2902
-    60.0  cnn14 calibrated_event           0.0135        13 21        -0.0142            -7.6572
-    60.0   crnn       calibrated          -0.0275        11 21         0.2400            35.5172
-    60.0   crnn calibrated_event           0.0880        18 21         0.1724             9.2212
-    60.0 hubert       calibrated          -0.1443         1 21        -0.0598            22.3437
-    60.0 hubert calibrated_event           0.0256        13 21        -0.0392           -12.2114
-    60.0   lgbm       calibrated           0.0527        12 21         0.3322            30.3418
-    60.0   lgbm calibrated_event           0.1653        17 21         0.3006            17.7524
-   120.0  cnn14       calibrated          -0.1470         0 21        -0.0125            24.9998
-   120.0  cnn14 calibrated_event           0.0104        12 21        -0.0037            -6.1002
-   120.0   crnn       calibrated          -0.0244         9 21         0.2536            31.0663
-   120.0   crnn calibrated_event           0.0800        17 21         0.1999            10.1311
-   120.0 hubert       calibrated          -0.1570         0 21        -0.0506            25.2439
-   120.0 hubert calibrated_event           0.0264        12 21        -0.0349           -12.8538
-   120.0   lgbm       calibrated           0.0565        11 21         0.3375            26.1636
-   120.0   lgbm calibrated_event           0.1725        18 21         0.2748             9.7988
-   300.0  cnn14       calibrated          -0.1323         1 21        -0.0036            18.0055
-   300.0  cnn14 calibrated_event           0.0219        11 21        -0.0217            -9.3395
-   300.0   crnn       calibrated          -0.0169        11 21         0.2384            19.5204
-   300.0   crnn calibrated_event           0.0962        18 21         0.2187             9.8220
-   300.0 hubert       calibrated          -0.1136         1 21        -0.0207            20.0571
-   300.0 hubert calibrated_event           0.0251        12 21        -0.0512           -16.1380
-   300.0   lgbm       calibrated           0.0465        10 21         0.3232            18.9435
-   300.0   lgbm calibrated_event           0.1728        20 21         0.2843             9.7230
+    60.0  cnn14       calibrated          -0.1446         2 21         0.0645            33.7914
+    60.0  cnn14 calibrated_event           0.0123         9 21         0.0198             0.1887
+    60.0   crnn       calibrated           0.0516        14 21         0.3287            41.8053
+    60.0   crnn calibrated_event           0.1954        17 21         0.3231            18.4156
+    60.0 hubert       calibrated          -0.1603         3 21         0.0120            38.2188
+    60.0 hubert calibrated_event           0.0277        16 21         0.0156            -4.0126
+    60.0   lgbm       calibrated           0.1412        14 21         0.4664            63.8848
+    60.0   lgbm calibrated_event           0.3184        17 21         0.4214            18.3353
+   120.0  cnn14       calibrated          -0.1497         2 21         0.0806            35.8323
+   120.0  cnn14 calibrated_event           0.0062         9 21         0.0658             4.3428
+   120.0   crnn       calibrated           0.0532        13 21         0.3603            42.3205
+   120.0   crnn calibrated_event           0.1880        19 21         0.3389            17.7081
+   120.0 hubert       calibrated          -0.1515         2 21         0.0408            39.5624
+   120.0 hubert calibrated_event           0.0253        16 21         0.0332            -2.5517
+   120.0   lgbm       calibrated           0.1578        14 21         0.4722            52.7576
+   120.0   lgbm calibrated_event           0.3310        17 21         0.4476            19.2804
+   300.0  cnn14       calibrated          -0.1381         2 21         0.0868            33.7488
+   300.0  cnn14 calibrated_event           0.0166        10 21         0.0326            -1.3474
+   300.0   crnn       calibrated           0.0650        14 21         0.3286            26.2770
+   300.0   crnn calibrated_event           0.1914        20 21         0.3259            11.9718
+   300.0 hubert       calibrated          -0.1231         3 21         0.0457            33.4573
+   300.0 hubert calibrated_event           0.0265        15 21         0.0248            -4.1540
+   300.0   lgbm       calibrated           0.1649        15 21         0.4609            40.1599
+   300.0   lgbm calibrated_event           0.3440        21 21         0.4268            11.6940
 ```

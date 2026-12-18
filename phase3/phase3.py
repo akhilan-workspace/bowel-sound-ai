@@ -16,7 +16,9 @@ Models
   hubert : HuBERT-base (self-supervised speech model, 20 ms frames), fine-tuned, upsampled to 10 ms
 Protocols (internal)
   random  : 5-fold KFold over clips (ignores recording identity; leaky by construction)
-  grouped : 5-fold GroupKFold by recording prefix (leak-free) - PRIMARY
+  grouped : 5-fold GroupKFold by recording - PRIMARY. --group_by letter (default since Dec 2026) uses the
+            file-name letter (12_c -> c), which identifies the recording; --group_by number reproduces the
+            Nov 2026 runs, which grouped by the number and so were NOT leak-free (see phase4/README.md)
   official: authors' train/test split (for comparability with the literature)
 External
   ext     : ensemble of the 5 grouped-fold models (mean probability), median fold threshold, applied to
@@ -54,6 +56,7 @@ p.add_argument('--cnn14_url', default='https://zenodo.org/records/3987831/files/
 p.add_argument('--analyze_only', action='store_true')
 p.add_argument('--quick', action='store_true')
 p.add_argument('--no_old', action='store_true')
+p.add_argument('--group_by', default='letter', choices=['letter', 'number'])
 A = p.parse_args()
 for d in (A.out, A.cache, A.old): os.makedirs(d, exist_ok=True)
 T0 = time.time()
@@ -110,7 +113,7 @@ if A.data is None:
     A.data = os.path.dirname(hits[0])
 meta = pd.read_csv(os.path.join(A.data, 'files.csv'))
 meta['stem'] = meta['filename'].str.replace('.wav', '', regex=False)
-meta['rec'] = meta['stem'].str.split('_').str[0]
+meta['rec'] = meta['stem'].str.split('_').str[1 if A.group_by == 'letter' else 0]
 meta['split'] = meta['train/test'].str.strip().str.lower()
 meta = meta[meta.stem.apply(lambda s: os.path.exists(os.path.join(A.data, s + '.wav')))].reset_index(drop=True)
 if A.quick: meta = meta[meta.rec.isin(meta.rec.drop_duplicates().sample(min(60, meta.rec.nunique()), random_state=0))].reset_index(drop=True)
@@ -132,7 +135,7 @@ def frame_labels(iv, n=NF):
 
 WEV = [w_events(s) for s in meta.stem]
 EVL = [ev[['start', 'end']].values for ev in WEV]
-log('Warsaw clips', len(meta), 'recordings', meta.rec.nunique(), 'events', sum(len(e) for e in EVL))
+log('Warsaw clips', len(meta), 'group_by', A.group_by, 'recordings', meta.rec.nunique(), 'events', sum(len(e) for e in EVL))
 
 # ======================================================================== Oldenburg data
 OLD_FILES = {'record_300424001_1': ('52988447', '52988432'), 'record_300424001_2': ('52988450', '52988435'),

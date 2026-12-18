@@ -30,6 +30,7 @@ phase1/   LightGBM vs CRNN, leakage audit, grouped CV (CPU)       train_bowel.py
 phase2/   YAMNet probe, CRNN, CRNN+YAMNet fusion (CPU)            train_phase2.py + results/
 phase3/   LightGBM, CRNN, CNN14, HuBERT; CIs; external test;      phase3.py + make_figs.py + results/
           leave-one-subject-out adaptation; error analysis (GPU)
+          calibrate.py: per-device threshold calibration on Oldenburg -> results/calibration/NOTES.md
 phase4/   leakage study grouped by recording letter; cross-dataset;  src/ pipeline + RESULTS.md + results/
           device augmentation; event post-processing (CPU)
 figures/  study design figure

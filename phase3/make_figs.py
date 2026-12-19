@@ -49,7 +49,7 @@ sp=e[e.set=='sparse'].groupby(['model','seed'])[['event_recall','fa_per_min','ev
 for m in ORDER:
     s=sp[sp.model==m]; ax.scatter(s.fa_per_min,s.event_recall,color=C[m],s=45,edgecolor='#fcfcfb',lw=1.5,zorder=3)
     ax.annotate(NAME[m].split(' ')[0],(s.fa_per_min.mean(),s.event_recall.mean()),xytext=(-10,-16) if m=='cnn14' else (8,-3),textcoords='offset points',fontsize=8.5)
-ax.set_xlabel('False alarms per minute (5 single-burst-dominated recordings)'); ax.set_ylabel('Event recall (one-to-one)'); ax.set_ylim(0,1.0); ax.set_xlim(-2,45)
+ax.set_xlabel('False alarms per minute (5 single-burst-dominated recordings)'); ax.set_ylabel('Event recall (one-to-one)'); ax.set_ylim(0,1.0); ax.set_xlim(-2,sp.fa_per_min.max()*1.08)
 ax.set_title('Pretrained models keep recall at the Warsaw threshold,\nbut pay with more false alarms (one dot per seed)',fontsize=9,loc='left')
 fig.suptitle('External validation (Oldenburg wearable, 4 subjects, models trained on Warsaw only)',x=0.01,ha='left',fontsize=11)
 fig.tight_layout(); fig.savefig(F+'fig2_external.png',dpi=200); plt.close()
@@ -71,7 +71,7 @@ for k,met in enumerate(['frame_auroc','event_f1']):
     ax.set_xticks(range(3)); ax.set_xticklabels([a for a,_ in VAR],fontsize=8.5); ax.grid(axis='x',visible=False); ax.set_xlim(-0.5,2.5)
     ax.set_ylabel({'frame_auroc':'Frame AUROC (threshold-free)','event_f1':'Event F1 (tuned threshold)'}[met])
 axs[0].legend(frameon=False,fontsize=8,loc='lower right')
-fig.suptitle(f'Leave-one-subject-out on Oldenburg (7 recordings, {ns} seed{"s" if ns>1 else ""}): adding target-device data raises frame AUROC for both models,\nbut event F1 at the tuned threshold gains little (CRNN) or falls (CNN14) against zero-shot',x=0.01,ha='left',fontsize=9.5)
+fig.suptitle(f'Leave-one-subject-out on Oldenburg (7 recordings, {ns} seed{"s" if ns>1 else ""}): adding target-device data raises frame AUROC for both models,\nbut event F1 at the tuned threshold rises for CRNN and falls for CNN14 against zero-shot',x=0.01,ha='left',fontsize=9.5)
 fig.tight_layout(); fig.savefig(F+'fig3_loso_adaptation.png',dpi=200); plt.close()
 
 # 4 duration

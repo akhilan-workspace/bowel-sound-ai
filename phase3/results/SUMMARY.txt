@@ -1,77 +1,77 @@
 INTERNAL (pooled out-of-fold, recording-bootstrap 95% CI; grouped averaged over seeds)
                  event_f1  event_f1_lo  event_f1_hi  event_precision  event_recall  frame_f1  frame_auroc
 protocol model                                                                                           
-grouped  cnn14      0.668        0.638        0.700            0.769         0.592     0.671        0.908
-         crnn       0.642        0.613        0.680            0.732         0.573     0.616        0.891
-         hubert     0.586        0.548        0.634            0.637         0.544     0.507        0.846
-         lgbm       0.563        0.490        0.624            0.585         0.545     0.458        0.815
-official cnn14      0.710        0.670        0.769            0.814         0.629     0.790        0.987
-         crnn       0.695        0.658        0.746            0.761         0.640     0.784        0.987
-         hubert     0.656        0.617        0.696            0.713         0.607     0.712        0.971
-         lgbm       0.674        0.636        0.723            0.734         0.622     0.747        0.972
-random   cnn14      0.705        0.682        0.745            0.813         0.622     0.802        0.979
-         crnn       0.699        0.671        0.738            0.799         0.620     0.795        0.981
-         hubert     0.667        0.641        0.703            0.731         0.614     0.735        0.964
-         lgbm       0.684        0.658        0.730            0.744         0.634     0.768        0.967
+grouped  cnn14      0.655        0.610        0.689            0.700         0.624     0.645        0.899
+         crnn       0.633        0.585        0.684            0.696         0.590     0.593        0.878
+         hubert     0.570        0.529        0.614            0.587         0.565     0.484        0.811
+         lgbm       0.543        0.468        0.607            0.519         0.584     0.459        0.802
+official cnn14      0.707        0.674        0.760            0.739         0.677     0.748        0.982
+         crnn       0.703        0.661        0.746            0.736         0.673     0.763        0.982
+         hubert     0.674        0.624        0.728            0.717         0.635     0.701        0.968
+         lgbm       0.656        0.627        0.698            0.680         0.634     0.697        0.963
+random   cnn14      0.700        0.674        0.736            0.769         0.643     0.780        0.976
+         crnn       0.701        0.669        0.749            0.782         0.636     0.781        0.980
+         hubert     0.665        0.636        0.701            0.706         0.629     0.720        0.964
+         lgbm       0.671        0.642        0.729            0.707         0.639     0.727        0.964
 
 PAIRED COMPARISONS
                                   comparison       protocol seed  delta_f1     lo     hi  p_le0
-                                cnn14 - crnn        grouped   s0     0.040  0.025  0.058  0.000
-                                cnn14 - crnn        grouped   s1     0.028  0.010  0.044  0.000
-                                cnn14 - crnn        grouped   s2     0.010 -0.024  0.033  0.292
- cnn14: random - grouped (leakage inflation) random-grouped   s0     0.025  0.006  0.069  0.000
-  crnn: random - grouped (leakage inflation) random-grouped   s0     0.058  0.030  0.110  0.000
-                               hubert - crnn        grouped   s0    -0.056 -0.069 -0.028  0.999
-                               hubert - crnn        grouped   s1    -0.070 -0.114 -0.023  1.000
-                               hubert - crnn        grouped   s2    -0.043 -0.060 -0.019  1.000
-hubert: random - grouped (leakage inflation) random-grouped   s0     0.083  0.037  0.140  0.000
-                                 lgbm - crnn        grouped   s0    -0.074 -0.114 -0.029  0.999
-                                 lgbm - crnn        grouped   s1    -0.102 -0.193 -0.047  1.000
-                                 lgbm - crnn        grouped   s2    -0.062 -0.115 -0.024  0.997
-  lgbm: random - grouped (leakage inflation) random-grouped   s0     0.118  0.069  0.211  0.000
+                                cnn14 - crnn        grouped   s0     0.014 -0.017  0.037  0.166
+                                cnn14 - crnn        grouped   s1     0.026 -0.019  0.057  0.167
+                                cnn14 - crnn        grouped   s2     0.026 -0.006  0.049  0.073
+ cnn14: random - grouped (leakage inflation) random-grouped   s0     0.071  0.027  0.156  0.000
+  crnn: random - grouped (leakage inflation) random-grouped   s0     0.087  0.037  0.168  0.000
+                               hubert - crnn        grouped   s0    -0.065 -0.099 -0.040  1.000
+                               hubert - crnn        grouped   s1    -0.071 -0.135 -0.034  1.000
+                               hubert - crnn        grouped   s2    -0.052 -0.075  0.000  0.974
+hubert: random - grouped (leakage inflation) random-grouped   s0     0.116  0.076  0.177  0.000
+                                 lgbm - crnn        grouped   s0    -0.114 -0.177 -0.060  1.000
+                                 lgbm - crnn        grouped   s1    -0.084 -0.158 -0.037  1.000
+                                 lgbm - crnn        grouped   s2    -0.071 -0.157 -0.018  0.996
+  lgbm: random - grouped (leakage inflation) random-grouped   s0     0.171  0.072  0.306  0.000
 
 EXTERNAL (Oldenburg, trained on Warsaw only; mean over 7 recordings, then mean/SD over seeds)
        event_f1        event_precision        event_recall        segment_f1        duty_cycle        fa_per_min         frame_auroc        recall_SB        recall_MB        recall_CRS        recall_HS       
            mean    std            mean    std         mean    std       mean    std       mean    std       mean     std        mean    std      mean    std      mean    std       mean    std      mean    std
 model                                                                                                                                                                                                           
-cnn14     0.760  0.012           0.765  0.051        0.793  0.061      0.637  0.039      0.105  0.034     31.163   8.060       0.809  0.009     0.767  0.069     0.931  0.039      0.752  0.074     0.790  0.073
-crnn      0.570  0.099           0.848  0.021        0.510  0.107      0.410  0.098      0.069  0.022     20.022   3.446       0.786  0.012     0.476  0.109     0.687  0.103      0.386  0.086     0.465  0.250
-hubert    0.742  0.006           0.719  0.054        0.810  0.072      0.616  0.050      0.090  0.034     32.444  11.492       0.814  0.008     0.776  0.086     0.917  0.040      0.726  0.128     0.647  0.181
-lgbm      0.401  0.102           0.845  0.049        0.366  0.087      0.298  0.075      0.058  0.018     25.268   4.331       0.767  0.019     0.332  0.099     0.497  0.119      0.317  0.051     0.449  0.188
+cnn14     0.732  0.049           0.696  0.130        0.837  0.094      0.642  0.039      0.145  0.088     44.712  23.786       0.809  0.000     0.817  0.105     0.939  0.040      0.780  0.102     0.791  0.024
+crnn      0.605  0.145           0.814  0.086        0.585  0.222      0.473  0.184      0.094  0.067     23.204  11.170       0.780  0.017     0.553  0.230     0.738  0.192      0.442  0.165     0.505  0.301
+hubert    0.693  0.021           0.693  0.132        0.774  0.137      0.593  0.074      0.117  0.099     38.557  28.003       0.815  0.003     0.735  0.161     0.911  0.063      0.738  0.204     0.660  0.141
+lgbm      0.463  0.186           0.806  0.107        0.463  0.227      0.373  0.180      0.092  0.067     29.411   9.059       0.765  0.023     0.425  0.229     0.591  0.278      0.458  0.253     0.615  0.161
 
 EXTERNAL per subject (mean over seeds)
                 event_f1  event_recall  fa_per_min
 model  subject                                    
-cnn14  d080524     0.722         0.877      63.276
-       d100524     0.748         0.745       8.398
-       d150524     0.863         0.930      54.958
-       d300424     0.758         0.690       9.917
-crnn   d080524     0.605         0.641      45.171
-       d100524     0.502         0.373       0.716
-       d150524     0.862         0.902      46.761
-       d300424     0.459         0.320       0.809
-hubert d080524     0.746         0.910      54.418
-       d100524     0.685         0.764      17.440
-       d150524     0.869         0.915      43.109
-       d300424     0.731         0.704      20.143
-lgbm   d080524     0.436         0.494      56.828
-       d100524     0.311         0.201       0.949
-       d150524     0.853         0.897      59.588
-       d300424     0.229         0.139       0.867
+cnn14  d080524     0.682         0.895      82.568
+       d100524     0.693         0.789      21.095
+       d150524     0.852         0.937      55.086
+       d300424     0.760         0.775      25.285
+crnn   d080524     0.623         0.684      48.512
+       d100524     0.560         0.484       3.052
+       d150524     0.862         0.914      47.016
+       d300424     0.503         0.423       6.143
+hubert d080524     0.710         0.889      63.458
+       d100524     0.643         0.740      23.125
+       d150524     0.841         0.886      42.811
+       d300424     0.653         0.637      26.960
+lgbm   d080524     0.476         0.564      60.122
+       d100524     0.379         0.325       7.131
+       d150524     0.847         0.908      59.970
+       d300424     0.343         0.278       5.700
 
 LOSO ADAPTATION (held-out Oldenburg subject; mean over recordings & seeds)
-                 event_f1        event_precision        event_recall        segment_f1        fa_per_min         recall_SB       
-                     mean    std            mean    std         mean    std       mean    std       mean     std      mean    std
-model variant                                                                                                                    
-cnn14 old_only      0.532  0.137           0.701  0.248        0.549  0.255      0.606  0.224     25.028  34.185     0.527  0.232
-      warsaw+old    0.654  0.109           0.714  0.192        0.692  0.221      0.703  0.113     24.593  31.910     0.678  0.208
-crnn  old_only      0.563  0.134           0.758  0.246        0.548  0.225      0.577  0.203     16.042  21.165     0.518  0.222
-      warsaw+old    0.637  0.141           0.656  0.199        0.689  0.209      0.679  0.130     24.176  23.674     0.660  0.203
+                 event_f1        event_precision        event_recall        segment_f1        fa_per_min         recall_SB      
+                     mean    std            mean    std         mean    std       mean    std       mean     std      mean   std
+model variant                                                                                                                   
+cnn14 old_only      0.534  0.162           0.720  0.232        0.536  0.262      0.619  0.213     21.190  29.680     0.516  0.24
+      warsaw+old    0.656  0.146           0.759  0.179        0.660  0.235      0.693  0.121     18.218  23.250     0.645  0.22
+crnn  old_only      0.553  0.146           0.751  0.248        0.543  0.232      0.594  0.189     18.115  25.434     0.515  0.22
+      warsaw+old    0.643  0.155           0.708  0.214        0.671  0.219      0.646  0.167     20.879  20.916     0.661  0.21
 
 WARSAW RECALL BY EVENT DURATION (grouped)
 dur_bin    <15  15-25  25-40  40-80    >80
 model                                     
-cnn14    0.441  0.572  0.595  0.715  0.752
-crnn     0.424  0.551  0.576  0.695  0.778
-hubert   0.495  0.531  0.529  0.671  0.562
-lgbm     0.386  0.520  0.532  0.726  0.778
+cnn14    0.503  0.608  0.625  0.740  0.764
+crnn     0.486  0.587  0.569  0.698  0.782
+hubert   0.532  0.560  0.542  0.688  0.582
+lgbm     0.476  0.578  0.559  0.708  0.802

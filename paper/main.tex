@@ -1,0 +1,120 @@
+% EMBC 2027 full contributed paper: 4 pages + 1 page for acknowledgments/references, max 20 references.
+% All numbers are macros from numbers.tex (python make_numbers.py <results dir> ...). Do not type numbers by hand.
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,url}
+\usepackage[hidelinks]{hyperref}
+\input{numbers.tex}
+
+\begin{document}
+\title{Thresholds, Not Features, Limit Cross-Device\\Bowel-Sound Detection: Zero-Shot Transfer\\and Two-Minute Calibration}
+
+\author{\IEEEauthorblockN{Akhilan S K and Nithilarasu A P}
+\IEEEauthorblockA{Department of Medical Sciences and Technology (CHECK), Indian Institute of Technology Madras, Chennai, India\\
+Email: (ADD INSTITUTE EMAILS)}}
+
+\maketitle
+
+\begin{abstract}
+Automatic bowel-sound detectors are usually trained and tested on recordings from one device, and their reported scores often come from splits that place the same subject in training and test. We trained four detectors (LightGBM on log-mel features, a from-scratch CRNN, a fine-tuned PANNs CNN14 and a fine-tuned HuBERT) on the public Warsaw contact-microphone dataset with subject-grouped cross-validation (\NSubj{} subjects, \NClips{} clips) and tested them, without any adaptation, on a public wearable-sensor dataset from Oldenburg (\NOldSubj{} subjects, \NOldRec{} recordings, \OldMin{} min). Within Warsaw, a random clip split inflated event F1 by up to \InflLgbm{}. On the new device, frame-level ranking transferred well for every model (AUROC \ExtAucMin--\ExtAucMax), but event F1 at the Warsaw-tuned threshold ranged from \CalZsLgbm{} to \CalZsCnn{}. Re-tuning only the decision threshold on the first two minutes of each recording, for event F1, raised every model to \CalEvMin--\CalEvMax{} and shrank the spread between models from \SpreadZs{} to \SpreadEv{}. Tuning the same threshold for frame F1 instead lowered event F1 for the two pretrained models. Most of the cross-device loss is in the operating point, which a short labelled segment can fix.
+\end{abstract}
+
+\section{Introduction}
+Bowel sounds carry information about gastrointestinal motility, and long recordings are needed to judge them, which motivates automatic detection~\cite{ficek2021}. Most published detectors are trained and evaluated on a single dataset: the Warsaw contact-microphone recordings released with~\cite{ficek2021} have been used by several groups~\cite{ficek2021,matynia2025,celik2026}. Two problems limit what those scores say about clinical use.
+
+First, splits. The Warsaw clips are 2-s excerpts of longer recordings, and the letter in each file name identifies the subject. Random or official splits put clips of the same subject in training and test. An independent benchmark released in late 2026 reports this leakage and gives subject-independent results for four detectors~\cite{biswas2026}; we found the same and use subject-grouped evaluation throughout. We also found that all clips of one subject (\texttt{q}) are near-exact copies of clips of another (\texttt{b}; correlation $\geq 0.9999$), so we removed \texttt{q}.
+
+Second, devices. A deployed detector will meet a sensor, placement and noise floor it was not trained on. We know of no study that trains on the Warsaw data and tests on another bowel-sound dataset. The Oldenburg wearable dataset~\cite{mansour2025data} has been used for pattern classification within itself~\cite{mansour2026}, not as an external test set.
+
+This paper asks how much of the cross-device loss lies in what a model has learned (its ranking of frames) and how much lies in its decision threshold. Our contributions are: (i) a subject-grouped benchmark of four detector families with paired bootstrap comparisons; (ii) the first zero-shot transfer of Warsaw-trained detectors to a different device; (iii) a two-minute, per-recording threshold calibration that closes most of the gap, and evidence that the calibration target (event F1 rather than frame F1) decides whether it helps; and (iv) public code and per-recording results.
+
+\section{Methods}
+\subsection{Data}
+\emph{Warsaw (training and internal test).} Kaggle \emph{bowel-sounds}~\cite{ficek2021}: 2-s clips at 44.1~kHz from a contact microphone, with onset/offset annotations. After removing subject \texttt{q}, \NClips{} clips from \NSubj{} subjects with \NEvents{} annotated events remain.
+\emph{Oldenburg (external test only).} figshare 28595741~\cite{mansour2025data}: \NOldRec{} recordings from \NOldSubj{} subjects, \OldMin{} min in total, recorded with a wearable sensor at 48~kHz and annotated by sound category. Oldenburg audio was never used to train a model or set a threshold except where stated (Sections~\ref{sec:cal} and~\ref{sec:loso}).
+
+\subsection{Models}
+All models output a bowel-sound probability every 10~ms from 64-band log-mel input (8~kHz for LightGBM and CRNN, 32~kHz for CNN14, 16~kHz waveform for HuBERT).
+\emph{LightGBM}~\cite{ke2017}: gradient-boosted trees on per-frame log-mel features with neighbouring-frame context.
+\emph{CRNN}: a small convolutional network with a bidirectional GRU, trained from scratch.
+\emph{CNN14}: convolutional blocks 1--4 of PANNs CNN14 pretrained on AudioSet~\cite{kong2020}, with frequency-only pooling to keep 10-ms resolution and a GRU head, fine-tuned.
+\emph{HuBERT}: HuBERT-base~\cite{hsu2021} with a frame head, fine-tuned; its 20-ms outputs are upsampled to 10~ms.
+Frames above a threshold form events (gaps of up to 20~ms are bridged). The threshold is chosen from a grid (0.05--0.95) to maximise frame F1 on an inner validation split of the training data and is then fixed.
+
+\subsection{Evaluation}
+\emph{Internal.} Five-fold GroupKFold by subject; the inner validation set (15\% of training subjects) is used for early stopping and the threshold. We repeat with a random clip-level split and the official split to measure leakage, using the same seeds.
+\emph{Metrics.} Event F1 (primary): predicted and annotated events are matched one-to-one when they overlap in time. We also report event precision and recall, frame AUROC and false alarms per minute. Out-of-fold predictions are pooled; 95\% confidence intervals and paired model differences use 1000 bootstrap resamples of subjects.
+\emph{External.} For each seed, the five grouped-fold models are averaged and the median of their thresholds is used; this ensemble is applied unchanged (zero-shot) to every Oldenburg recording in 2-s windows with 1-s hop.
+
+\subsection{Threshold calibration}\label{sec:cal}
+For each Oldenburg recording we take the first $C$ seconds ($C=120$; 60 and 300 as checks), with their annotations, choose a new threshold on that segment, and score only the rest of the recording. The model is not changed. We compare two selection rules: maximise frame F1 (as in training) or maximise event F1. Zero-shot scores are computed on the same remaining segment, so the comparison is paired.
+
+\subsection{Few-subject adaptation}\label{sec:loso}
+As a heavier alternative, we fine-tuned CRNN and CNN14 on Oldenburg with leave-one-subject-out, either on Oldenburg only or on Warsaw plus the three remaining Oldenburg subjects (\LosoSeeds{} seeds).
+
+\section{Results}
+\subsection{Internal performance and leakage}
+Table~\ref{tab:main} (left) gives subject-grouped event F1. CNN14 scored highest (\IntFCnn{}, 95\% CI \IntLoCnn--\IntHiCnn), followed by CRNN (\IntFCrnn), HuBERT (\IntFHub) and LightGBM (\IntFLgbm). CNN14 exceeded CRNN by \CnnCrnnMin--\CnnCrnnMax{} event F1 depending on the seed, but the paired 95\% interval included zero on all \CnnCrnnN{} seeds; HuBERT and LightGBM were below CRNN on every seed. A random clip split raised event F1 by \InflLgbm{} (LightGBM), \InflHub{} (HuBERT), \InflCrnn{} (CRNN) and \InflCnn{} (CNN14); under random and official splits all four models scored \LeakyMin--\LeakyMax, which hides the differences between them.
+
+\begin{table}[t]
+\caption{Event F1. Left: Warsaw, subject-grouped 5-fold (mean of seeds). Right: Oldenburg (new device), $C=120$~s; zero-shot and calibrated values are scored on the same segment after the first 120~s. Mean $\pm$ s.d.\ over seeds.}
+\label{tab:main}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& Warsaw & \multicolumn{3}{c}{Oldenburg} \\
+\cmidrule(lr){2-2}\cmidrule(l){3-5}
+Model & grouped & zero-shot & cal.\ (frame F1) & cal.\ (event F1)\\
+\midrule
+LightGBM & \IntFLgbm & \CalZsLgbm$\pm$\CalZssdLgbm & \CalFrLgbm$\pm$\CalFrsdLgbm & \CalEvLgbm$\pm$\CalEvsdLgbm\\
+CRNN     & \IntFCrnn & \CalZsCrnn$\pm$\CalZssdCrnn & \CalFrCrnn$\pm$\CalFrsdCrnn & \CalEvCrnn$\pm$\CalEvsdCrnn\\
+CNN14    & \IntFCnn  & \CalZsCnn$\pm$\CalZssdCnn   & \CalFrCnn$\pm$\CalFrsdCnn   & \CalEvCnn$\pm$\CalEvsdCnn\\
+HuBERT   & \IntFHub  & \CalZsHub$\pm$\CalZssdHub   & \CalFrHub$\pm$\CalFrsdHub   & \CalEvHub$\pm$\CalEvsdHub\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Zero-shot transfer to a new device}
+On Oldenburg, frame ranking held up: frame AUROC was \ExtAucLgbm{} (LightGBM), \ExtAucCrnn{} (CRNN), \ExtAucCnn{} (CNN14) and \ExtAucHub{} (HuBERT). Event F1 at the Warsaw threshold did not: the two pretrained models reached \ExtFCnn{} and \ExtFHub{}, but CRNN fell to \ExtFCrnn{} and LightGBM to \ExtFLgbm{}, with seed-to-seed s.d.\ up to \ExtFsdMax. Their failures were missed events, not false alarms: recall was \ExtRecCrnn{} (CRNN) and \ExtRecLgbm{} (LightGBM) at precision \ExtPrecCrnn{} and \ExtPrecLgbm. A \AucSpread{} spread in AUROC thus became a \ExtFSpread{} spread in event F1, which points to the threshold rather than the learned features.
+
+\subsection{Two-minute calibration}
+Choosing the threshold for event F1 on each recording's first 120~s raised event F1 by \CalGainLgbm{} for LightGBM (better on \CalBetterLgbm{} of \CalPairs{} recording-seed pairs) and \CalGainCrnn{} for CRNN (\CalBetterCrnn/\CalPairs), and by less for HuBERT (\CalGainHub, \CalBetterHub/\CalPairs) and CNN14 (\CalGainCnn, \CalBetterCnn/\CalPairs), which started higher (Fig.~\ref{fig:cal}, Table~\ref{tab:main}). After calibration all four models lay within \SpreadEv{} of each other (\CalEvMin--\CalEvMax). The mean gain was positive for every model at $C=60$ and $C=300$~s as well (smallest \GainSixtyMin{} and \GainThreehundredMin).
+
+The selection rule mattered. Choosing the threshold for frame F1 picked low thresholds (mean \FrThrMin--\FrThrMax{} across models), produced \FrFaMin--\FrFaMax{} false alarms per minute, and lowered event F1 for CNN14 (\CalZsCnn{} to \CalFrCnn) and HuBERT (\CalZsHub{} to \CalFrHub). Frame F1 rewards covering long events, while event F1 rewards separating short ones; on a new device the two optima diverge.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_calibration.pdf}
+\caption{Oldenburg event F1 with the Warsaw threshold (zero-shot) and with the threshold re-chosen on the first 120~s of each recording under two rules. Bars: mean over seeds and recordings; error bars: s.d.\ over seeds.}
+\label{fig:cal}
+\end{figure}
+
+\subsection{Few-subject adaptation}
+Leave-one-subject-out fine-tuning raised frame AUROC (CRNN \LosoZsAucCrnn{} to \LosoBothAucCrnn; CNN14 \LosoZsAucCnn{} to \LosoBothAucCnn{} with Warsaw plus Oldenburg data) but changed event F1 against zero-shot on the same seeds in opposite directions (CRNN \LosoZsFCrnn{} to \LosoBothFCrnn; CNN14 \LosoZsFCnn{} to \LosoBothFCnn). Both stayed below two-minute calibration (\CalEvCrnn{} and \CalEvCnn), although that is scored on the part of each recording after the first 120~s rather than the whole recording. Training on Oldenburg alone was worse (CRNN \LosoOldFCrnn, CNN14 \LosoOldFCnn). Thresholds chosen during adaptation ranged from \LosoThrMin{} to \LosoThrMax, again pointing to the operating point.
+
+\subsection{Error analysis}
+Across models, recall for Warsaw events shorter than 15~ms was \ShortRecMin--\ShortRecMax, the lowest of any duration bin.
+
+\section{Discussion}
+Three points matter for anyone deploying a bowel-sound detector. First, subject-grouped evaluation is needed to rank models at all: leaky splits compressed four different detectors into a \LeakySpread-wide band, in line with~\cite{biswas2026}. Second, a model that ranks frames well on a new device can still miss more than half of the events (recall \ExtRecLgbm{} for LightGBM), because the threshold tuned on the training device is too strict there. Frame AUROC alone would have hidden this. Third, the fix is cheap: two minutes of annotated audio per recording, used only to move the threshold, brought a gradient-boosted tree model to within \SpreadEv{} event F1 of a fine-tuned AudioSet network. It worked only when the threshold was chosen for the same metric that is reported.
+
+\emph{Limitations.} The external set has four subjects and seven recordings; per-recording results vary and the confidence of a mean over so few subjects is limited. Calibration needs a labelled segment from each new recording, which costs annotation time, though far less than annotating the full recording or fine-tuning. Both datasets come from research settings; clinical recordings will be noisier. Only Warsaw-to-Oldenburg transfer was tested.
+
+\section{Conclusion}
+Warsaw-trained bowel-sound detectors keep their frame ranking on a new wearable sensor but their event F1 at the original threshold falls to as low as \CalZsLgbm. Re-choosing only the threshold, for event F1, on two minutes of each recording recovers most of it for all four model families. Code, splits and per-recording results: \url{https://github.com/akhilan-workspace/bowel-sound-ai}.
+
+\section*{Acknowledgment}
+We thank the creators of the Warsaw and Oldenburg datasets for releasing them openly. GPU time was provided by Kaggle. AI disclosure: Anthropic's Claude (an AI assistant) was used to help write and debug the analysis code, to run the experiments on Kaggle, and to draft the text of all sections; the authors designed the study, checked the code and results, and revised and take responsibility for the full text. (AUTHORS: edit this to describe your actual use before submission.)
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{10}
+\bibitem{ficek2021} J.~Ficek, K.~Radzikowski, J.~K.~Nowak, O.~Yoshie, J.~Walkowiak, and R.~Nowak, ``Analysis of gastrointestinal acoustic activity using deep neural networks,'' \emph{Sensors}, vol.~21, no.~22, p.~7602, 2021, doi:10.3390/s21227602.
+\bibitem{matynia2025} I.~Matynia and R.~Nowak, ``BowelRCNN: Region-based convolutional neural network system for bowel sound auscultation,'' arXiv:2504.08659, 2025.
+\bibitem{celik2026} Y.~\c{C}elik, ``Deep learning-based detection of bowel sound events in continuous recordings,'' \emph{Sci. Rep.}, vol.~16, p.~10595, 2026, doi:10.1038/s41598-026-47018-3.
+\bibitem{biswas2026} S.~Biswas, ``Data leakage in bowel sound detection: a subject-independent benchmark (code, splits and results),'' v1.0, Zenodo, 2026, doi:10.5281/zenodo.25120319.
+\bibitem{mansour2025data} Z.~Mansour \emph{et al.}, ``Bowel sounds signal,'' dataset, figshare, 2025, doi:10.6084/m9.figshare.28595741.v1. (CHECK author list on figshare)
+\bibitem{mansour2026} Z.~Mansour, V.~N.~Uslar, D.~Weyhe, D.~Hollosi, and N.~Strodthoff, ``Benchmarking machine learning for bowel sound pattern classification -- from tabular features to pretrained models,'' \emph{PLOS ONE}, vol.~21, no.~1, p.~e0338911, 2026, doi:10.1371/journal.pone.0338911.
+\bibitem{ke2017} G.~Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Proc. NeurIPS}, 2017, pp.~3146--3154.
+\bibitem{kong2020} Q.~Kong, Y.~Cao, T.~Iqbal, Y.~Wang, W.~Wang, and M.~D.~Plumbley, ``PANNs: Large-scale pretrained audio neural networks for audio pattern recognition,'' \emph{IEEE/ACM Trans. Audio, Speech, Lang. Process.}, vol.~28, pp.~2880--2894, 2020.
+\bibitem{hsu2021} W.-N.~Hsu, B.~Bolte, Y.-H.~H.~Tsai, K.~Lakhotia, R.~Salakhutdinov, and A.~Mohamed, ``HuBERT: Self-supervised speech representation learning by masked prediction of hidden units,'' \emph{IEEE/ACM Trans. Audio, Speech, Lang. Process.}, vol.~29, pp.~3451--3460, 2021.
+\end{thebibliography}
+\end{document}

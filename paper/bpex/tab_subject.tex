@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\caption{Zero-shot event F1 on Oldenburg by subject (mean over files and seeds).}\label{tab:subject}
+\centering\small\sffamily
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lcccc}
+\toprule
+Model & \texttt{d080524} & \texttt{d100524} & \texttt{d150524} & \texttt{d300424} \\
+\midrule
+LightGBM & 0.476 & 0.379 & 0.847 & 0.343 \\
+CRNN & 0.623 & 0.560 & 0.862 & 0.503 \\
+CNN14 & 0.682 & 0.693 & 0.852 & 0.760 \\
+HuBERT & 0.710 & 0.643 & 0.841 & 0.653 \\
+\bottomrule
+\end{tabular}}
+\end{table}

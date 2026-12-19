@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\caption{Threshold calibration on the first $C$ seconds of each Oldenburg file, scored on the rest. Zero-shot is scored on the same remaining audio. Gain and \emph{better} compare the event-F1 rule with zero-shot over 21 file--seed pairs. FA/min refers to the event-F1 rule.}\label{tab:cal}
+\centering\small\sffamily
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{clcccccc}
+\toprule
+$C$ (s) & Model & Zero-shot & Frame-F1 rule & Event-F1 rule & Gain & Better & FA/min \\
+\midrule
+60 & LightGBM & 0.462 & 0.542 & 0.719 $\pm$ 0.015 & +0.257 & 16/21 & 46.4 \\
+ & CRNN & 0.597 & 0.604 & 0.764 $\pm$ 0.014 & +0.167 & 18/21 & 37.0 \\
+ & CNN14 & 0.725 & 0.584 & 0.773 $\pm$ 0.017 & +0.047 & 12/21 & 36.8 \\
+ & HuBERT & 0.687 & 0.571 & 0.760 $\pm$ 0.017 & +0.072 & 17/21 & 31.4 \\
+\midrule 120 & LightGBM & 0.460 & 0.543 & 0.732 $\pm$ 0.014 & +0.272 & 18/21 & 49.4 \\
+ & CRNN & 0.598 & 0.617 & 0.762 $\pm$ 0.020 & +0.164 & 17/21 & 38.0 \\
+ & CNN14 & 0.730 & 0.587 & 0.770 $\pm$ 0.013 & +0.040 & 13/21 & 36.4 \\
+ & HuBERT & 0.690 & 0.574 & 0.763 $\pm$ 0.013 & +0.073 & 16/21 & 31.1 \\
+\midrule 300 & LightGBM & 0.468 & 0.551 & 0.741 $\pm$ 0.011 & +0.273 & 20/21 & 40.7 \\
+ & CRNN & 0.610 & 0.639 & 0.783 $\pm$ 0.017 & +0.173 & 18/21 & 34.6 \\
+ & CNN14 & 0.739 & 0.622 & 0.785 $\pm$ 0.015 & +0.046 & 14/21 & 32.6 \\
+ & HuBERT & 0.706 & 0.626 & 0.781 $\pm$ 0.011 & +0.076 & 16/21 & 26.1 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\caption{Warsaw event recall by annotated event duration (grouped protocol). Last row: event instances per bin, summed over the three seeds.}\label{tab:dur}
+\centering\small\sffamily
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lccccc}
+\toprule
+Model & $<$15 ms & 15-25 ms & 25-40 ms & 40-80 ms & $>$80 ms \\
+\midrule
+LightGBM & 0.48 & 0.58 & 0.56 & 0.71 & 0.80 \\
+CRNN & 0.49 & 0.59 & 0.57 & 0.70 & 0.78 \\
+CNN14 & 0.50 & 0.61 & 0.62 & 0.74 & 0.76 \\
+HuBERT & 0.53 & 0.56 & 0.54 & 0.69 & 0.58 \\
+Events & 1326 & 7077 & 5436 & 1548 & 615 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\caption{Leave-one-subject-out fine-tuning on Oldenburg (mean over held-out files and three seeds), against zero-shot on the same seeds.}\label{tab:loso}
+\centering\small\sffamily
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llcc}
+\toprule
+Model & Training data & Event F1 & Frame AUROC \\
+\midrule
+CRNN & zero-shot (Warsaw only) & 0.605 & 0.780 \\
+ & three Oldenburg subjects & 0.553 & 0.854 \\
+ & Warsaw + three Oldenburg subjects & 0.643 & 0.856 \\
+CNN14 & zero-shot (Warsaw only) & 0.732 & 0.809 \\
+ & three Oldenburg subjects & 0.534 & 0.863 \\
+ & Warsaw + three Oldenburg subjects & 0.656 & 0.871 \\
+\bottomrule
+\end{tabular}}
+\end{table}

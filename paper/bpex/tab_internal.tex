@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\caption{Internal results on the Warsaw data. Grouped: subject-grouped 5-fold cross-validation, mean of three seeds, with 95\% subject-bootstrap interval. Random and official: seed 0. Inflation: random minus grouped event F1 for seed 0, paired bootstrap interval.}\label{tab:internal}
+\centering\small\sffamily
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lccccccc}
+\toprule
+Model & Event F1 (grouped) & Prec. & Rec. & AUROC & Random & Official & Inflation \\
+\midrule
+LightGBM & 0.543 [0.468, 0.607] & 0.519 & 0.584 & 0.802 & 0.671 & 0.656 & +0.171 [0.072, 0.306] \\
+CRNN & 0.633 [0.585, 0.684] & 0.696 & 0.590 & 0.878 & 0.701 & 0.703 & +0.087 [0.037, 0.168] \\
+CNN14 & 0.655 [0.610, 0.689] & 0.700 & 0.624 & 0.899 & 0.700 & 0.707 & +0.071 [0.027, 0.156] \\
+HuBERT & 0.570 [0.529, 0.614] & 0.587 & 0.565 & 0.811 & 0.665 & 0.674 & +0.116 [0.076, 0.177] \\
+\bottomrule
+\end{tabular}}
+\end{table}
